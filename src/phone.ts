@@ -12,7 +12,8 @@ export function mountPhone(app: App, api: Api, mirror: PreviewDisplay) {
   const fitMirror = () => {
     canvas.style.transform = `scale(${wrap.clientWidth / 576})`
   }
-  window.addEventListener('resize', fitMirror)
+  // A ResizeObserver also catches the width change when the page grows a scroll bar (no window resize event).
+  new ResizeObserver(fitMirror).observe(wrap)
   fitMirror()
 
   for (const b of document.querySelectorAll<HTMLButtonElement>('[data-in]')) {

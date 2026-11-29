@@ -1,0 +1,27 @@
+[
+ {
+  "id": "3215006",
+  "question": "Will the Fed decrease interest rates by 25 bps after the December 2026 meeting?",
+  "slug": "will-the-fed-decrease-interest-rates-by-25-bps-after-the-december-2026-meeting-20260729232808634",
+  "outcomes": "[\"Yes\", \"No\"]",
+  "outcomePrices": "[\"0.0015\", \"0.9985\"]",
+  "clobTokenIds": "[\"77367448845023382525249480243608609306658725883285195065573683809293972009019\", \"23677896678650147625251750117853328843601853501710889530409633595389256242910\"]",
+  "endDate": "2026-12-09T23:59:00Z",
+  "active": true,
+  "closed": false,
+  "volume24hr": 1556771.2395010001,
+  "liquidityNum": 1120960.72942,
+  "bestBid": 0.001,
+  "bestAsk": 0.002,
+  "lastTradePrice": 0.002,
+  "oneDayPriceChange": -0.001,
+  "groupItemTitle": "25 bps decrease",
+  "acceptingOrders": true,
+  "events": [
+   {
+    "slug": "fed-decision-in-december-20260729232808632",
+    "title": "Fed Decision in December?"
+   }
+  ]
+ }
+]

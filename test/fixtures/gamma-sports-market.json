@@ -1,0 +1,21 @@
+[
+ {
+  "id": "7051066",
+  "question": "Kansas vs. Oklahoma State",
+  "slug": "cfb-kan-okst-2026-11-28",
+  "outcomes": "[\"Kansas\", \"Oklahoma State\"]",
+  "outcomePrices": "[\"0.435\", \"0.565\"]",
+  "clobTokenIds": "[\"60974250696087334719916133597379170493307206024580116556663755298024872214629\", \"8159963703235445579216975912005303240184389508550761465855902029901529827567\"]",
+  "endDate": "2026-11-28T23:15:00Z",
+  "active": true,
+  "closed": false,
+  "volume24hr": 1226157.2223270002,
+  "liquidityNum": 233618.6073,
+  "bestBid": 0.43,
+  "bestAsk": 0.44,
+  "lastTradePrice": 0.44,
+  "oneHourPriceChange": -0.14,
+  "oneDayPriceChange": 0.11,
+  "acceptingOrders": true
+ }
+]

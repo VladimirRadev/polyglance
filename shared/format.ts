@@ -63,16 +63,16 @@ export function signedPct(v: number | null): string {
 
 const BARS = '▁▂▃▄▅▆▇█'
 
-/** Text sparkline of the last `width` values, scaled to their own min/max. */
-export function sparkline(values: number[], width = 24): string {
+/**
+ * Text sparkline of the last `width` values. The vertical scale covers at least `minSpan` (3 points by default),
+ * so noise of a few tenths of a point stays a flat line instead of being blown up to full height.
+ */
+export function sparkline(values: number[], width = 24, minSpan = 0.03): string {
   const v = values.slice(-width)
   if (v.length < 2) return ''
   const lo = Math.min(...v)
-  const hi = Math.max(...v)
-  const span = hi - lo
-  return v
-    .map(x => (span < 1e-9 ? BARS[3] : BARS[Math.min(7, Math.floor(((x - lo) / span) * 7.999))]))
-    .join('')
+  const span = Math.max(Math.max(...v) - lo, minSpan)
+  return v.map(x => BARS[Math.min(7, Math.floor(((x - lo) / span) * 7.999))]).join('')
 }
 
 /** Down-sample to at most n points by taking evenly spaced samples (keeps first and last). */

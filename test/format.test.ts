@@ -34,6 +34,8 @@ describe('format', () => {
     expect(s[0]).toBe('▁')
     expect(s[2]).toBe('█')
     expect(sparkline([0.5])).toBe('')
+    expect(sparkline([0.5, 0.5, 0.5])).toBe('▁▁▁') // flat stays flat
+    expect(sparkline([0.5, 0.501, 0.5])).toBe('▁▁▁') // 0.1-pt noise is not blown up
     expect(downsample([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 4)).toEqual([1, 4, 7, 10])
   })
 

@@ -156,7 +156,7 @@ describe('glasses pages', () => {
     expect(body[0]).toBe('▶  44%  ▲2.0  Market 1')
     expect(body.at(-1)).toMatch(/Paper portfolio\s+\$1,000\.00/)
     const long = render({ ...initialUi(), screen: { kind: 'home', cursor: 11 } }, many, many.now)
-    expect(long.boxes[1].content.split('\n')).toHaveLength(6)
+    expect(long.boxes[1].content.split('\n')).toHaveLength(7)
     expect(long.boxes[1].content).toContain('▶')
     expect(windowRows([1, 2, 3, 4, 5, 6, 7, 8], 7, 6)).toEqual({ start: 2, items: [3, 4, 5, 6, 7, 8] })
   })

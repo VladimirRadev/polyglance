@@ -4,7 +4,7 @@ import { clampBytes, clock, pct, pts, signedPct, signedUsd, sparkline, usd } fro
 import { frame, type Page } from '../glasses/page.ts'
 import { alertSides, marketOf, positionOf, type Draft, type Screen, type Ui } from './model.ts'
 
-export const VISIBLE_ROWS = 6
+export const VISIBLE_ROWS = 7
 const CUR = '▶ '
 const PAD = '    '
 const STALE_MS = 45_000

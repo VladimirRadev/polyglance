@@ -4,8 +4,10 @@
 when one of them moves, and one-tap **paper** trades confirmed on the glasses. An optional Telegram bot adds markets
 from a chat and sends trade ideas to the glasses for a tap.
 
-Heads Up hackathon (Even Realities × TVM Ventures × Daos Hub), **track 02 Crypto & DeFi (Polymarket)**, also entered
-for **Best Telegram integration**.
+Heads Up hackathon (Even Realities × TVM Ventures × Daos Hub), **track 02 Crypto & DeFi (Polymarket)**. The Telegram
+bot is optional: it is built and unit-tested, but not shown in the demo (it needs your own bot token).
+
+**Demo video (2:08):** https://youtu.be/JCLHbQx5pg8 · **Code:** https://github.com/VladimirRadev/polyglance
 
 ![Home: watchlist with live odds and 1-hour move](docs/screens/home.png)
 

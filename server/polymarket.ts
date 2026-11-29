@@ -93,7 +93,8 @@ export function toWatched(m: GammaMarket, now: number, eventSlug?: string): Watc
 /** Row label: the shortened question, or the group title (e.g. a candidate name) when the question is too long. */
 function label(m: GammaMarket): string {
   const full = shortLabel(m.question, 500)
-  if (utf8Bytes(full) > 26 && m.groupItemTitle && m.groupItemTitle.length > 2) return shortLabel(m.groupItemTitle)
+  const g = m.groupItemTitle ?? ''
+  if (utf8Bytes(full) > 26 && g.length > 2 && /[a-z]{3}/i.test(g)) return shortLabel(g)
   return shortLabel(m.question)
 }
 

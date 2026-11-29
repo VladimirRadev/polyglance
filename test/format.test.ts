@@ -48,5 +48,10 @@ describe('shortLabel for sports questions', () => {
   it('drops dates and club suffixes', () => {
     expect(shortLabel('Will Liverpool FC win on 2026-11-29?')).toBe('Liverpool win')
     expect(shortLabel('Will Everton FC vs. Liverpool FC end in a draw?')).toBe('Everton v Liverpool draw')
+    expect(shortLabel('Will FC Barcelona win on 2026-11-29?')).toBe('Barcelona win')
+  })
+  it('abbreviates crypto and months', () => {
+    expect(shortLabel('Will the price of Bitcoin be above $58,000 on November 29?')).toBe('BTC above $58,000 Nov 29')
+    expect(shortLabel('Will Ethereum dip to $1,500 in November?')).toBe('ETH dip to $1,500 Nov')
   })
 })

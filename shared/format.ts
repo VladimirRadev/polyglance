@@ -89,7 +89,10 @@ const DROP = /^(will|is|are|does|do|did|has|have|can|could|should)\s+/i
 export function shortLabel(question: string, maxBytes = 26): string {
   let s = question.trim().replace(/\?$/, '')
   s = s.replace(DROP, '').replace(/^the\s+/i, '')
-  s = s.replace(/\s+on \d{4}-\d{2}-\d{2}\b/i, '').replace(/\s+FC\b/g, '')
+  s = s.replace(/\s+on \d{4}-\d{2}-\d{2}\b/i, '').replace(/\s+FC\b/g, '').replace(/^FC\s+/, '')
+  s = s.replace(/\bBitcoin\b/gi, 'BTC').replace(/\bEthereum\b/gi, 'ETH').replace(/\bSolana\b/gi, 'SOL')
+  s = s.replace(/\bprice of (\w+) be\b/i, '$1')
+  s = s.replace(/\b(?:on |in )?(January|February|March|April|May|June|July|August|September|October|November|December)\b/g, (_, mo: string) => mo.slice(0, 3))
   s = s.replace(/\s+vs\.?\s+/i, ' v ').replace(/\s+end in a draw$/i, ' draw')
   s = s.replace(/\bpresidential election\b/i, 'election')
   s = s.replace(/\bdecrease interest rates by\b/i, 'cut')

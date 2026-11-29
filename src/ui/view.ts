@@ -53,7 +53,7 @@ export function render(ui: Ui, snap: Snapshot | null, now: number): Page {
     case 'busy':
       return frame(header('POLYGLANCE', snap, now), s.text, 'Paper trade · live Polymarket price')
     case 'toast':
-      return frame(header(s.title, snap, now), [s.title, ...s.lines].join('\n'), 'Tap to continue')
+      return frame(header('POLYGLANCE', snap, now), [s.title, ...s.lines].join('\n'), 'Tap to continue')
   }
 }
 

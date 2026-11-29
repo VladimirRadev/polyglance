@@ -59,6 +59,22 @@ describe('Engine', () => {
     expect(engine.snapshot().markets[0].price).toBe(0.47)
   })
 
+  it('keeps polling the other markets when one price is unavailable', async () => {
+    const { engine, pm } = setup()
+    await engine.watch('slug-1')
+    await engine.watch('slug-2')
+    const orig = pm.midpoints
+    pm.midpoints = async (ids: string[]) => {
+      if (ids.includes('t2y')) throw new Error('Polymarket HTTP 400 for /midpoints')
+      return orig(ids)
+    }
+    pm.prices.set('t1y', 0.45)
+    await engine.tick()
+    const snap = engine.snapshot()
+    expect(snap.markets.find(m => m.id === '1')?.price).toBe(0.45) // still polled
+    expect(snap.markets.find(m => m.id === '2')?.price).toBe(0.4) // last known price kept
+  })
+
   it('paper buys at the live ask and sells at the live bid', async () => {
     const { engine, pm, events } = setup()
     await engine.watch('slug-1')

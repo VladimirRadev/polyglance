@@ -168,7 +168,7 @@ export class Engine {
         }
       }
       this.ticks++
-      const mids = await this.pm.midpoints(wl.map(m => m.outcomes[0].tokenId))
+      const mids = await this.midpoints(wl.map(m => m.outcomes[0].tokenId))
       const now = this.now()
       for (const m of wl) {
         const p = mids.get(m.outcomes[0].tokenId)
@@ -181,6 +181,34 @@ export class Engine {
       this.log(`tick: ${(e as Error).message}`)
     } finally {
       this.ticking = false
+    }
+  }
+
+  /** Price a newly added market at once, without waiting for the next polling round. */
+  private async pollOne(m: WatchedMarket) {
+    try {
+      const p = (await this.pm.midpoints([m.outcomes[0].tokenId])).get(m.outcomes[0].tokenId)
+      if (p !== undefined) this.samples.set(m.id, pushSample(this.samples.get(m.id) ?? [], { t: this.now(), p }, HISTORY_MS))
+    } catch (e) {
+      this.log(`price ${m.slug}: ${(e as Error).message}`)
+    }
+  }
+
+  /** One batch request; if the batch fails (e.g. one book was just cleared at kick-off), ask token by token. */
+  private async midpoints(tokens: string[]): Promise<Map<string, number>> {
+    try {
+      return await this.pm.midpoints(tokens)
+    } catch (e) {
+      this.log(`midpoints batch: ${(e as Error).message}; retrying one by one`)
+      const out = new Map<string, number>()
+      for (const t of tokens) {
+        try {
+          for (const [k, v] of await this.pm.midpoints([t])) out.set(k, v)
+        } catch {
+          // this market has no price right now; skip it this round
+        }
+      }
+      return out
     }
   }
 
@@ -271,7 +299,7 @@ export class Engine {
     this.state.watchlist = [...this.state.watchlist, m]
     this.persist()
     await this.backfill(m)
-    void this.tick()
+    await this.pollOne(m)
     return m
   }
 

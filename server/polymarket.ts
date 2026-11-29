@@ -2,7 +2,7 @@
 //   Gamma (market metadata):  https://gamma-api.polymarket.com
 //   CLOB  (prices, books):    https://clob.polymarket.com
 import type { Outcome, Sample, WatchedMarket } from '../shared/types.ts'
-import { shortLabel } from '../shared/format.ts'
+import { shortLabel, utf8Bytes } from '../shared/format.ts'
 
 export const GAMMA = 'https://gamma-api.polymarket.com'
 export const CLOB = 'https://clob.polymarket.com'
@@ -83,11 +83,18 @@ export function toWatched(m: GammaMarket, now: number, eventSlug?: string): Watc
     slug: m.slug,
     eventSlug: eventSlug ?? m.events?.[0]?.slug,
     question: m.question,
-    short: shortLabel(m.groupItemTitle && m.groupItemTitle.length > 2 ? `${m.groupItemTitle}` : m.question),
+    short: label(m),
     outcomes,
     endDate: m.endDate,
     addedAt: now,
   }
+}
+
+/** Row label: the shortened question, or the group title (e.g. a candidate name) when the question is too long. */
+function label(m: GammaMarket): string {
+  const full = shortLabel(m.question, 500)
+  if (utf8Bytes(full) > 26 && m.groupItemTitle && m.groupItemTitle.length > 2) return shortLabel(m.groupItemTitle)
+  return shortLabel(m.question)
 }
 
 export type MarketMeta = {
@@ -199,6 +206,9 @@ export class Polymarket {
     const out: WatchedMarket[] = []
     for (const m of ms) {
       if (m.acceptingOrders === false) continue
+      const last = m.lastTradePrice ?? 0.5
+      if (last < 0.03 || last > 0.97) continue // effectively decided: nothing to glance at
+      if (m.endDate && Date.parse(m.endDate) < now) continue
       const w = toWatched(m, now)
       if (w && !out.some(o => o.id === w.id)) out.push(w)
       if (out.length >= limit) break

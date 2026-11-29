@@ -37,6 +37,8 @@ export type EngineOptions = {
   settings?: Partial<Settings>
   /** Seed an empty watchlist with the most traded markets. */
   seedTrending?: number
+  /** Links or slugs to seed an empty watchlist with (before trending). */
+  seedRefs?: string[]
   log?: (msg: string) => void
 }
 
@@ -49,6 +51,7 @@ export class Engine {
   private readonly now: () => number
   private readonly log: (msg: string) => void
   private readonly seedTrending: number
+  private readonly seedRefs: string[]
   private samples = new Map<string, Sample[]>()
   private meta = new Map<string, MarketMeta>()
   private lastAlert = new Map<string, LastAlert>()
@@ -63,6 +66,7 @@ export class Engine {
     this.now = o.now ?? Date.now
     this.log = o.log ?? (() => {})
     this.seedTrending = o.seedTrending ?? 0
+    this.seedRefs = o.seedRefs ?? []
     const loaded = o.store.load()
     this.state = loaded ?? emptyState(o.settings)
     if (loaded && o.settings) this.state.settings = { ...loaded.settings, ...o.settings }
@@ -109,6 +113,17 @@ export class Engine {
   }
 
   async start(pollMs: number) {
+    if (this.state.watchlist.length === 0 && this.seedRefs.length > 0) {
+      for (const ref of this.seedRefs) {
+        try {
+          const m = await this.pm.resolve(ref, this.now())
+          if (!this.state.watchlist.some(x => x.id === m.id)) this.state.watchlist.push(m)
+        } catch (e) {
+          this.log(`seed ${ref}: ${(e as Error).message}`)
+        }
+      }
+      this.persist()
+    }
     if (this.state.watchlist.length === 0 && this.seedTrending > 0) {
       try {
         this.state.watchlist = await this.pm.trending(this.seedTrending, this.now())

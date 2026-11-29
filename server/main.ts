@@ -6,7 +6,8 @@
 //   ALERT_POINTS=5       alert threshold in percentage points…
 //   ALERT_MINUTES=15     …within this many minutes
 //   DATA_FILE=data/state.json
-//   SEED_TRENDING=5      markets to seed an empty watchlist with
+//   SEED_MARKETS=a,b     Polymarket links/slugs to seed an empty watchlist with
+//   SEED_TRENDING=5      otherwise: seed with this many of the most traded live markets
 //   TELEGRAM_BOT_TOKEN   enables the Telegram bot (or ~/.config/heads-up-2026/telegram.json {"token": "..."})
 //   TELEGRAM_CHAT_ID     lock the bot to one chat (otherwise the first /start links it)
 import { readFileSync } from 'node:fs'
@@ -39,6 +40,7 @@ const engine = new Engine({
     Object.entries({ alertPoints: num(env.ALERT_POINTS), alertMinutes: num(env.ALERT_MINUTES) }).filter(([, v]) => v !== undefined),
   ),
   seedTrending: num(env.SEED_TRENDING) ?? 5,
+  seedRefs: (env.SEED_MARKETS ?? '').split(',').map(s => s.trim()).filter(Boolean),
   log,
 })
 

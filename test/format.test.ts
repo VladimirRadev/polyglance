@@ -43,3 +43,10 @@ describe('format', () => {
     expect(utf8Bytes(shortLabel('x'.repeat(100)))).toBeLessThanOrEqual(26)
   })
 })
+
+describe('shortLabel for sports questions', () => {
+  it('drops dates and club suffixes', () => {
+    expect(shortLabel('Will Liverpool FC win on 2026-11-29?')).toBe('Liverpool win')
+    expect(shortLabel('Will Everton FC vs. Liverpool FC end in a draw?')).toBe('Everton v Liverpool draw')
+  })
+})

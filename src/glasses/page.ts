@@ -32,9 +32,9 @@ export function frame(header: string, body: string, hint: string): Page {
   return {
     layout: 'frame-v1',
     boxes: [
-      { id: 1, name: 'hdr', x: 0, y: 0, w: 576, h: 36, padding: 6, brightness: 3, content: fit(header) },
-      { id: 2, name: 'body', x: 0, y: 36, w: 576, h: 218, padding: 8, border: 1, radius: 6, capture: true, content: fit(body) },
-      { id: 3, name: 'hint', x: 0, y: 254, w: 576, h: 34, padding: 6, brightness: 2, content: fit(hint) },
+      { id: 1, name: 'hdr', x: 0, y: 0, w: 576, h: 38, padding: 2, brightness: 3, content: fit(header) },
+      { id: 2, name: 'body', x: 0, y: 38, w: 576, h: 214, padding: 8, border: 1, radius: 6, capture: true, content: fit(body) },
+      { id: 3, name: 'hint', x: 0, y: 252, w: 576, h: 36, padding: 2, brightness: 2, content: fit(hint) },
     ],
   }
 }

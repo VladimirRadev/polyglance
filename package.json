@@ -14,6 +14,7 @@
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "simulate": "evenhub-simulator http://localhost:5173",
     "preview": "vite preview"
   },
   "devDependencies": {

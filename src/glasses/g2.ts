@@ -59,7 +59,9 @@ export class G2Display implements GlassesPort {
   }
 
   show(page: Page): Promise<void> {
-    this.queue = this.queue.then(() => this.apply(page)).catch(e => console.warn('G2 render failed', e))
+    this.queue = this.queue
+      .then(() => this.apply(page))
+      .catch(e => console.warn('G2 render failed:', e instanceof Error ? e.message : String(e)))
     return this.queue
   }
 
@@ -69,7 +71,11 @@ export class G2Display implements GlassesPort {
       const r = await this.bridge.createStartUpPageContainer(
         new CreateStartUpPageContainer({ containerTotalNum: textObject.length, textObject }),
       )
-      if (r !== 0) throw new Error(`createStartUpPageContainer returned ${r}`)
+      // A reloaded page (dev reload, host restore) finds a startup page already present: rebuild it instead.
+      if (r !== 0) {
+        const ok = await this.bridge.rebuildPageContainer(new RebuildPageContainer({ containerTotalNum: textObject.length, textObject }))
+        if (!ok) throw new Error(`createStartUpPageContainer returned ${r} and rebuild failed`)
+      }
     } else if (this.layout !== page.layout) {
       const ok = await this.bridge.rebuildPageContainer(new RebuildPageContainer({ containerTotalNum: textObject.length, textObject }))
       if (!ok) throw new Error('rebuildPageContainer failed')
@@ -90,5 +96,6 @@ export class G2Display implements GlassesPort {
   async exit() {
     // Mode 1 = the system exit-confirmation dialog (required on the root page).
     await this.bridge.shutDownPageContainer(1)
+    this.layout = '' // a later show() creates the page again
   }
 }

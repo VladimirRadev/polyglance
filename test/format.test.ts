@@ -13,6 +13,8 @@ describe('format', () => {
     expect(pct(0.44)).toBe('44%')
     expect(pct(0.0015)).toBe('0.1%')
     expect(pct(0.998)).toBe('99.8%')
+    expect(pct(0.9995)).toBe('99.9%')
+    expect(pct(0.0004)).toBe('0.1%')
     expect(pct(null)).toBe('--%')
     expect(pts(0.032)).toBe('▲3.2')
     expect(pts(-0.14)).toBe('▼14')

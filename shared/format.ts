@@ -27,8 +27,9 @@ export function clampBytes(s: string, maxBytes: number): string {
 export function pct(p: number | null | undefined): string {
   if (p === null || p === undefined || !Number.isFinite(p)) return '--%'
   const v = p * 100
-  if (v > 0 && v < 1) return `${v.toFixed(1)}%`
-  if (v > 99 && v < 100) return `${v.toFixed(1)}%`
+  // Tails keep one decimal and never round to a misleading 0% / 100%.
+  if (v > 0 && v < 1) return `${Math.max(0.1, Math.floor(v * 10) / 10).toFixed(1)}%`
+  if (v > 99 && v < 100) return `${Math.min(99.9, Math.floor(v * 10) / 10).toFixed(1)}%`
   return `${Math.round(v)}%`
 }
 

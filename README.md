@@ -9,12 +9,17 @@ for **Best Telegram integration**.
 
 ![Home: watchlist with live odds and 1-hour move](docs/screens/home.png)
 
-| Market card | Confirm (one tap) | Filled | Portfolio |
-|---|---|---|---|
-| ![market](docs/screens/market.png) | ![confirm](docs/screens/confirm.png) | ![filled](docs/screens/filled.png) | ![portfolio](docs/screens/portfolio.png) |
+| Market card | Move alert (real, in play) | Confirm (one tap) |
+|---|---|---|
+| ![market](docs/screens/market.png) | ![alert](docs/screens/alert.png) | ![confirm](docs/screens/confirm.png) |
+
+| Filled | Paper portfolio |
+|---|---|
+| ![filled](docs/screens/filled.png) | ![portfolio](docs/screens/portfolio.png) |
 
 All screenshots are the G2 framebuffer of the official Even Hub simulator 0.9.5, running this app against live
-Polymarket data on 29 Nov 2026.
+Polymarket data on 29 Nov 2026. The alert is real: Everton v Liverpool had just kicked off and "Liverpool win" fell
+from 57% to 55% (demo threshold 3 points in 10 minutes).
 
 ## The problem, and who it is for
 
@@ -81,7 +86,7 @@ filled at the live order-book price, so you learn whether your reflexes make mon
 - **Input:** touchpad and ring events from `onEvenHubEvent` are mapped in `src/glasses/input.ts` (a tap arrives as an
   envelope without `eventType`, because protobuf drops `CLICK_EVENT = 0`; this case is unit-tested).
 - **Tested logic:** the UI is a pure state machine (`src/ui/model.ts`) and a pure renderer (`src/ui/view.ts`); the
-  server modules take injected fetch/clock functions. 65 unit tests (vitest), including recorded Polymarket
+  server modules take injected fetch/clock functions. 66 unit tests (vitest), including recorded Polymarket
   responses and a check that every screen fits the G2 container limits.
 
 ## Run it (simulator)
@@ -175,7 +180,7 @@ server/   polymarket.ts (read-only client) · engine.ts (polling, alerts, paper,
 src/      ui/model.ts (state machine) · ui/view.ts (pages) · glasses/g2.ts (SDK adapter) · glasses/input.ts
           glasses/page.ts (layout + limits) · glasses/preview.ts (phone mirror) · app.ts · phone.ts · main.ts
 shared/   types.ts · format.ts
-test/     65 vitest tests with recorded Polymarket fixtures
+test/     66 vitest tests with recorded Polymarket fixtures
 ```
 
 ## License

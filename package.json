@@ -1,22 +1,25 @@
 {
-  "name": "evenhub-minimal",
+  "name": "polyglance",
   "private": true,
   "version": "0.1.0",
   "type": "module",
+  "description": "Polymarket at a glance on Even Realities G2: live odds, move alerts, one-tap paper trading, Telegram bot.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18.0"
+  },
   "scripts": {
     "dev": "vite",
+    "server": "node server/main.ts",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview",
-    "pack": "npm run build && evenhub pack app.json dist",
-    "simulate": "evenhub-simulator http://localhost:5173"
-  },
-  "dependencies": {
-    "@evenrealities/even_hub_sdk": "^0.0.10"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "preview": "vite preview"
   },
   "devDependencies": {
-    "@evenrealities/evenhub-cli": "^0.1.12",
-    "@evenrealities/evenhub-simulator": "^0.7.2",
-    "typescript": "^5.7.0",
-    "vite": "^5.4.0"
+    "@types/node": "^24.19.4",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21",
+    "vitest": "^3.2.7"
   }
 }

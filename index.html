@@ -3,33 +3,68 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no" />
-    <title>Even Hub Minimal</title>
+    <title>PolyGlance</title>
     <style>
       html, body {
         margin: 0;
-        height: 100%;
+        min-height: 100%;
         /* ER brand dark-theme surface (#232323) + Neutral-200 text (#E5E5E5). */
         background: #232323;
         color: #E5E5E5;
         font: 14px/1.4 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-        /* Kill WebView zoom + iOS auto-sizing + rubber-band scroll. */
         touch-action: manipulation;
         -webkit-text-size-adjust: 100%;
         overscroll-behavior: none;
       }
-      #app {
-        display: flex;
-        height: 100%;
-        align-items: center;
-        justify-content: center;
-        padding: 24px;
-        box-sizing: border-box;
-        text-align: center;
-      }
+      main { max-width: 620px; margin: 0 auto; padding: 16px; box-sizing: border-box; }
+      h1 { font-size: 20px; margin: 0 0 2px; }
+      .sub { color: #a3a3a3; margin: 0 0 12px; font-size: 13px; }
+      .mirror-wrap { width: 100%; aspect-ratio: 2 / 1; position: relative; overflow: hidden; border-radius: 10px; background: #000; }
+      .g2-canvas { position: absolute; left: 0; top: 0; width: 576px; height: 288px; transform-origin: 0 0; background: #000; }
+      .g2-box { position: absolute; box-sizing: border-box; white-space: pre-wrap; overflow: hidden;
+        font: 19px/26px "Segoe UI", system-ui, sans-serif; }
+      .pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0 16px; }
+      button { background: #3a3a3a; color: #E5E5E5; border: 0; border-radius: 8px; padding: 10px 8px; font: inherit; cursor: pointer; }
+      button:active { background: #4a4a4a; }
+      section { background: #2c2c2c; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+      section h2 { font-size: 14px; margin: 0 0 8px; color: #cfcfcf; }
+      form { display: flex; gap: 8px; }
+      input { flex: 1; min-width: 0; background: #1b1b1b; color: #E5E5E5; border: 1px solid #444; border-radius: 8px; padding: 9px; font: inherit; }
+      ul { list-style: none; padding: 0; margin: 8px 0 0; }
+      li { display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid #383838; }
+      li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      li button { padding: 4px 10px; flex: none; }
+      .msg { min-height: 18px; color: #9be7b0; font-size: 13px; margin-top: 6px; }
+      .safety { color: #a3a3a3; font-size: 12px; }
     </style>
   </head>
   <body>
-    <div id="app">Companion app is running. Check the glasses display.</div>
+    <main>
+      <h1>PolyGlance</h1>
+      <p class="sub">Polymarket at a glance on Even G2. Mirror of the glasses display below.</p>
+      <div class="mirror-wrap" id="mirror-wrap"><div id="glasses"></div></div>
+      <div class="pad" aria-label="Glasses gestures">
+        <button data-in="up">▲ Swipe up</button>
+        <button data-in="down">▼ Swipe down</button>
+        <button data-in="tap">● Tap</button>
+        <button data-in="double">●● Double</button>
+      </div>
+      <section>
+        <h2>Watchlist</h2>
+        <form id="watch-form">
+          <input id="watch-ref" placeholder="Paste a polymarket.com link or slug" autocomplete="off" />
+          <button type="submit">Add</button>
+        </form>
+        <div class="msg" id="watch-msg"></div>
+        <ul id="watch-list"></ul>
+      </section>
+      <section>
+        <h2>Alerts and Telegram</h2>
+        <div id="status"></div>
+      </section>
+      <p class="safety">Paper trading only: no wallet, no keys, no real orders. Market data comes from Polymarket's public
+        read-only APIs. Not financial advice.</p>
+    </main>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

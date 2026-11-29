@@ -51,7 +51,14 @@ export class App {
   }
 
   async input(i: Input) {
-    if (!this.snap || this.exited) return
+    if (!this.snap) return
+    if (this.exited) {
+      // The user stayed (cancelled the exit dialog) or reopened: any gesture brings the page back.
+      this.exited = false
+      this.lastPage = ''
+      await this.paint()
+      return
+    }
     const step = update(this.ui, i, this.snap)
     this.ui = step.ui
     await this.paint()
@@ -89,12 +96,6 @@ export class App {
       case 'exit':
         this.exited = true
         await this.display.exit()
-        // The host may answer the exit dialog with "stay": accept input again after it closes.
-        setTimeout(() => {
-          this.exited = false
-          this.lastPage = ''
-          void this.paint()
-        }, 1500)
         return
     }
   }
@@ -115,6 +116,7 @@ export class App {
   }
 
   private async paint() {
+    if (this.exited) return
     const page = this.page()
     const key = JSON.stringify(page)
     if (key !== this.lastPage) {

@@ -62,5 +62,11 @@ describe('App controller', () => {
     await app.input({ type: 'double' })
     await app.input({ type: 'double' })
     expect(d.exits).toBe(1)
+    const shown = d.pages.length
+    await app.refresh() // nothing is drawn while the host exit dialog is up
+    expect(d.pages.length).toBe(shown)
+    await app.input({ type: 'tap' }) // the user stayed: the page comes back unchanged
+    expect(d.pages.length).toBe(shown + 1)
+    expect(d.body()).toContain('Market 1')
   })
 })

@@ -18,8 +18,8 @@ for **Best Telegram integration**.
 | ![filled](docs/screens/filled.png) | ![portfolio](docs/screens/portfolio.png) |
 
 All screenshots are the G2 framebuffer of the official Even Hub simulator 0.9.5, running this app against live
-Polymarket data on 29 Nov 2026. The alert is real: Everton v Liverpool had just kicked off and "Liverpool win" fell
-from 57% to 55% (demo threshold 3 points in 10 minutes).
+Polymarket data on 29 Nov 2026. The alert is real: Liverpool scored against Everton and "Liverpool win" jumped from 55%
+to 77% (+22 points within the 15-minute window).
 
 ## The problem, and who it is for
 

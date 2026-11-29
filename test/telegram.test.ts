@@ -52,6 +52,8 @@ describe('telegram parsing', () => {
 describe('TelegramBot', () => {
   it('links the first chat that sends /start and refuses other chats', async () => {
     const { bot, sent, say, engine } = setup()
+    await say(5, '/list')
+    expect(sent.at(-1)?.params).toMatchObject({ chat_id: 5, text: 'Send /start to link this chat to PolyGlance.' })
     await say(42, '/start')
     expect(bot.chatId).toBe(42)
     expect(engine.state.telegram.chatId).toBe(42)

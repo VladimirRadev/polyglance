@@ -133,7 +133,8 @@ export class TelegramBot {
       this.log('telegram chat linked')
     }
     if (this.chatId !== chat) {
-      await this.api.call('sendMessage', { chat_id: chat, text: 'This PolyGlance bot is linked to another chat.' })
+      const text = this.chatId === undefined ? 'Send /start to link this chat to PolyGlance.' : 'This PolyGlance bot is linked to another chat.'
+      await this.api.call('sendMessage', { chat_id: chat, text })
       return
     }
     const reply = c ? await this.command(c.cmd, c.args) : { text: 'Send /help for commands.' }
@@ -255,7 +256,7 @@ export class TelegramBot {
       const verb = f.kind === 'buy' ? 'Paper bought' : 'Paper sold'
       const pnl = f.kind === 'sell' && f.pnlUsd !== undefined ? `, P&L ${signedUsd(f.pnlUsd)}` : ''
       await this.send(
-        `${verb} ${label} ${usd(f.usd)} at ${pct(f.price)} (${f.shares.toFixed(2)} shares${pnl}) on ${ev.market?.question ?? ''}.\nConfirmed on the glasses. Paper cash ${usd(ev.cashUsd)}.`,
+        `${verb} ${label} ${usd(f.usd)} at ${pct(f.price)} (${f.shares.toFixed(2)} shares${pnl}) on ${ev.market?.question ?? ''}.\nConfirmed on the glasses (${f.source}). Paper cash ${usd(ev.cashUsd)}.`,
       )
     } else if (ev.type === 'intent-resolved' && ev.intent.status !== 'confirmed') {
       await this.send(`Glasses: paper trade ${ev.intent.status} (${ev.market?.question ?? ''}).`)
